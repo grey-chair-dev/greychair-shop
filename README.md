@@ -1,55 +1,38 @@
+# Grey Chair Tea
 
+Website for a tea shop in Batavia, Ohio: blends, events, recipes and a tea finder.
 
-# Grey Chair Tea — Batavia’s Neighborhood Tea Shop
+<p align="center"><img src="docs/screenshot.png" width="760" alt="Home page of Grey Chair Tea"></p>
 
-A small React + Vite site for **Grey Chair Tea (Batavia, Ohio)**, including pages for the shop, events, recipes, and a **Tea Finder AI** powered by Gemini.
+## Run it
 
-## Tech stack
-
-- **React 19** + **TypeScript**
-- **Vite** (dev server runs on **port 3000**)
-- **Gemini** via `@google/genai`
-
-## Run locally
-
-**Prerequisites:** Node.js (recommended: latest LTS)
-
-1. Install dependencies:
+You need Node.js 18 or newer.
 
 ```bash
+git clone https://github.com/grey-chair-dev/greychair-shop.git
 cd greychair-shop
 npm install
-```
-
-2. Create `greychair-shop/.env.local` and set your Gemini key:
-
-```bash
-VITE_GEMINI_API_KEY=YOUR_KEY_HERE
-```
-
-3. Start the dev server:
-
-```bash
 npm run dev
 ```
 
-Then open `http://localhost:3000`.
+Open <http://localhost:3000>.
 
-## Build & preview
+Optional: to try the tea finder, create `.env.local` with:
 
 ```bash
-npm run build
-npm run preview
+VITE_GEMINI_API_KEY=your_key_here
 ```
 
-## Notes on the Gemini key
+`npm run build` writes the static site to `dist/`, and `npm run preview` serves that build.
 
-This app reads the key via `import.meta.env.VITE_GEMINI_API_KEY` (bundled into the frontend). If it’s missing, the Tea Finder will show an error message instead of crashing.
+## What is in it
 
-For a real production deployment, proxy Gemini requests through a backend so you don’t ship an API key to browsers.
+Home, shop, events, recipes, about, visit and contact views, plus a Gemini-backed tea finder.
 
-## Project structure (high level)
+Built with React, TypeScript and Vite.
 
-- `components/`: page + section components (Shop, Events, Recipes, Visit, etc.)
-- `services/gemini.ts`: Tea Finder AI call + response schema
-- `App.tsx`: routes / top-level composition
+## Before you publish
+
+- **Phone numbers are 555 placeholders.** Replace them.
+- **Forms do not send anything.** Submitting only updates the page. Connect them to a form service or a server first.
+- **The Gemini key ends up in the browser bundle.** Anyone can read it from the deployed site. Move the call behind a server, or restrict the key, before publishing.
